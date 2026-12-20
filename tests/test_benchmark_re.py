@@ -870,13 +870,16 @@ class TestBenchmarkRE(unittest.TestCase):
         ftype = {"daily_reset", "monthly_credit", "daily_checkin", "rotating_free", "one_time_trial"}
         scope = {"per_model", "per_channel", "hybrid"}
         for pid, cfg in pm.items():
-            for fld in ("trust_tier", "access_mode", "free_type", "quota_scope", "constraints"):
+            for fld in ("trust_tier", "access_mode", "free_type", "quota_scope", "constraints", "last_verified"):
                 self.assertIn(fld, cfg, f"Provider {pid} missing orthogonal field {fld}")
             self.assertIn(cfg["trust_tier"], trust, f"{pid} invalid trust_tier")
             self.assertIn(cfg["access_mode"], access, f"{pid} invalid access_mode")
             self.assertIn(cfg["free_type"], ftype, f"{pid} invalid free_type")
             self.assertIn(cfg["quota_scope"], scope, f"{pid} invalid quota_scope")
             self.assertTrue(str(cfg["constraints"]).strip(), f"{pid} has empty constraints")
+            date.fromisoformat(cfg["last_verified"])
+            if "valid_until" in cfg:
+                date.fromisoformat(cfg["valid_until"])
 
         oc = pm["opencode"]
         self.assertEqual((oc["trust_tier"], oc["access_mode"], oc["free_type"]),
@@ -884,8 +887,9 @@ class TestBenchmarkRE(unittest.TestCase):
         mm = pm["minimax-code-cli"]
         self.assertEqual((mm["trust_tier"], mm["access_mode"], mm["free_type"]),
                          ("L1", "cli_harness", "daily_checkin"))
-        self.assertIn("无 5h 滚动窗口", mm["constraints"],
-                      "minimax-code-cli must state there is no 5h rolling window (not misdescribe one)")
+        self.assertNotIn("无 5h 滚动窗口", mm["constraints"],
+                          "minimax-code-cli: official docs describe a paid M Plan 5h rolling window; must not claim there is none")
+        self.assertIn("5h 滚动窗口", mm["constraints"])
 
         with open(OUT / "free_channels.json", encoding="utf-8") as f:
             fc = json.load(f)

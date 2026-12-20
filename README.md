@@ -16,7 +16,7 @@
 python -m http.server 8000
 ```
 
-然后访问 `http://localhost:8000/out/benchmark_re.html`。
+然后访问 [http://localhost:8000/out/benchmark_re.html](http://localhost:8000/out/benchmark_re.html)。
 
 静态图见 `out/benchmark_re.svg`，原始数据见 `out/benchmark_re.csv` 和 `out/benchmark_re.json`。
 
@@ -29,7 +29,7 @@ python -m http.server 8000
 所有分数以 `DeepSeek V4.1 Flash 1214 = 1.000` 为基准，在 R 与 E 两个源池内分别做留一法交叉验证与相关性门控 RMA 校准，按自然空档切分为五档：
 
 - **M0**（规划，`0.7R + 0.3E ≥ 1.191`）：复杂方案设计、架构拆解与跨模块审查
-- **M1**（执行，`0.3R + 0.7E ≥ 0.946`）：常规编码与工具调用主力
+- **M1**（执行，`0.3R + 0.7E ≥ 0.945`）：常规编码与工具调用主力
 - **M2**（细则执行，`E ≥ 0.812`）：有明确规范时的批量实现与改写
 - **M3**（轻量，`0.706 ≤ E < 0.812`）：简单格式化、摘要与兜底
 - **M4**（`E < 0.706`）：非必要不考虑
@@ -49,7 +49,7 @@ python -m http.server 8000
 
 | 档位 | 模型 | M0 规划 | M1 执行 | R | E | 免费渠道 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **M0** | GPT-6.3 Astra | 1.352 | 1.271 | 1.412 | 1.211 | experiential-labs(burst) |
+| **M0** | GPT-6.3 Astra | 1.352 | 1.271 | 1.412 | 1.211 | — |
 | **M0** | Fable 5.2 | 1.344 | 1.257 | 1.410 | 1.192 | — |
 | **M0** | Gemini 4 Neon | 1.318 | 1.221 | 1.390 | 1.149 | — |
 | **M0** | GPT-6.2 Astra | 1.311 | 1.215 | 1.383 | 1.143 | — |
@@ -58,47 +58,38 @@ python -m http.server 8000
 | **M0** | Opus 5.5 | 1.205 | 1.150 | 1.246 | 1.109 | — |
 | **M0** | GPT-6.2 Sol | 1.205 | 1.138 | 1.256 | 1.088 | — |
 | **M0** | GPT-6.1 Sol | 1.199 | 1.109 | 1.266 | 1.041 | — |
-| **M1** | Gemini 4 Hydrogen | 1.183 | 1.106 | 1.241 | 1.049 | google-ai-studio(task) |
+| **M1** | Gemini 4 Hydrogen | 1.183 | 1.106 | 1.241 | 1.049 | google-ai-studio(burst) |
 | **M1** | Gemini 4 Argon | 1.157 | 1.094 | 1.205 | 1.046 | — |
 | **M1** | Fable 5.1 | 1.156 | 1.092 | 1.204 | 1.045 | — |
 | **M1** | Sonnet 5.5 | 1.097 | 1.076 | 1.112 | 1.060 | — |
 | **M1** | GPT-6.1 Terra | 1.102 | 1.043 | 1.146 | 0.999 | — |
 | **M1** | Opus 5 | 1.088 | 1.036 | 1.126 | 0.997 | — |
-| **M1** | gemini-helium | 0.998 | 1.030 | 0.974 | 1.053 | — |
+| **M1** | gemini-helium | 0.994 | 1.028 | 0.969 | 1.053 | — |
 | **M1** | GPT-6 Sol | 1.069 | 1.016 | 1.108 | 0.977 | — |
 | **M1** | Fable 5 | 1.064 | 1.014 | 1.101 | 0.977 | — |
 | **M1** | muse-wonder-full | 1.075 | 1.008 | 1.125 | 0.958 | — |
-| **M1** | DeepSeek V4.1 Flash 1214 | 1.000 | 1.000 | 1.000 | 1.000 | — |
+| **M1** | DeepSeek V4.1 Flash 1214 | 1.000 | 1.000 | 1.000 | 1.000 | modelscope(burst), navy(burst), orcarouter(burst), tokenrouter(burst), uncensoredlabs(burst) |
 | **M1** | GPT-5.6 Sol | 1.038 | 0.982 | 1.081 | 0.940 | — |
-| **M1** | Qwen4-Max | 0.976 | 0.973 | 0.978 | 0.971 | chutes(task) |
-| **M1** | Kimi-K3.1-Pro | 0.991 | 0.968 | 1.009 | 0.951 | huggingface(burst), infron(burst), llmtr(burst), modelscope(task), nvidia(task), wallaby(burst) |
+| **M1** | Qwen4-Max | 0.976 | 0.973 | 0.978 | 0.971 | — |
+| **M1** | Kimi-K3.1-Pro | 0.991 | 0.968 | 1.009 | 0.951 | modelscope(burst), nvidia(task), wallaby(burst) |
 | **M1** | Muse Wonder 1.0 | 1.008 | 0.963 | 1.041 | 0.929 | — |
 | **M1** | MiniMax-M4 | 0.947 | 0.959 | 0.938 | 0.968 | — |
 
-### M1 / M2 长任务免费渠道（共 41 条 `task` 级，完整 85 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
+### M1 / M2 长任务免费渠道（共 11 条 `task` 级，完整 86 渠道见 [`out/free_channels.csv`](out/free_channels.csv)）
 
 | 档位 | 模型 | 渠道 | Model ID | 执行 E |
 | --- | --- | --- | --- | ---: |
-| **M1** | Gemini 4 Hydrogen | `google-ai-studio` | `gemini-4-hydrogen` | 1.049 |
-| **M1** | DeepSeek V4.1 Flash 1214 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE` | 1.000 |
-| **M1** | DeepSeek V4.1 Flash 1214 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | 1.000 |
-| **M1** | Qwen4-Max | `chutes` | `Qwen/Qwen4-Max` | 0.971 |
-| **M1** | Kimi-K3.1-Pro | `modelscope` | `moonshotai/Kimi-K3.1-Pro` | 0.951 |
 | **M1** | Kimi-K3.1-Pro | `nvidia` | `moonshotai/kimi-k3.1-pro` | 0.951 |
-| **M2** | DeepSeek V4.1 Flash 1017 | `chutes` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.924 |
-| **M2** | DeepSeek V4.1 Flash 1017 | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | 0.924 |
-| **M2** | DeepSeek V4.1 Flash 1017 | `opencode` | `deepseek-v4.1-flash-free` | 0.924 |
-| **M2** | Amazon Ergo | `chutes` | `Amazon-FMR/Ergo-TEE` | 0.937 |
-| **M2** | Muse Ember 1.1 | `opencode` | `muse-ember-1.1-free` | 0.920 |
-| **M2** | Gemini 3.8 Flash | `google-ai-studio` | `gemini-3.8-flash` | 0.862 |
-| **M2** | Kimi-K3 | `chutes` | `moonshotai/Kimi-K3-TEE` | 0.876 |
-| **M2** | qwen3.8 | `alibaba-model-studio` | `qwen3.8-max` | 0.882 |
-| **M2** | qwen3.8 | `alibaba-model-studio` | `qwen3.8-2.4t-a95b` | 0.882 |
-| **M2** | qwen3.8 | `chutes` | `Qwen/Qwen3.8-2.4T-A95B` | 0.882 |
-| **M2** | qwen3.8 | `chutes` | `Qwen/Qwen3.8-Max-0902` | 0.882 |
-| **M2** | DeepSeek V4.1 Flash | `alibaba-model-studio` | `deepseek-v4.1-flash` | 0.875 |
 | **M2** | DeepSeek V4.1 Flash | `amd-token-factory` | `DeepSeek-V4.1-Flash` | 0.875 |
-| **M2** | DeepSeek V4.1 Flash | `modelscope` | `deepseek-ai/DeepSeek-V4.1-Flash` | 0.875 |
+| **M2** | Inkling 2 Small | `nvidia` | `thinkingmachines/inkling-2-small` | 0.858 |
+| **M2** | MiMo-V2.6-Flash | `amd-token-factory` | `MiMo-V2.6-Flash` | 0.827 |
+| **M2** | MiniMax-M3.1-Flash | `nvidia` | `minimaxai/minimax-m3.1-flash` | 0.851 |
+| **M2** | Step 5 Preview | `nvidia` | `stepfun-ai/step-5-preview` | 0.834 |
+| **M2** | GLM-5.3-Flash | `amd-token-factory` | `GLM-5.3-Flash` | 0.835 |
+| **M2** | GLM-5.3-Flash | `nvidia` | `z-ai/glm-5.3-flash` | 0.835 |
+| **M2** | qwen4-35b-a3b | `amd-token-factory` | `Qwen4-35B-A3B` | 0.834 |
+| **M2** | Qwen3.8-Flash | `amd-token-factory` | `Qwen3.8-Flash-Next` | 0.816 |
+| **M2** | qwen4-35b-a3b | `nvidia` | `qwen/qwen4-35b-a3b` | 0.834 |
 
 <!-- AUTO-TABLE-END -->
 
@@ -107,6 +98,7 @@ python -m http.server 8000
 ## 更新与测试
 
 ```bash
+python scripts/pipeline_re.py
 python scripts/fetch_free_channels.py
 python scripts/pipeline_re.py
 python scripts/make_chart_re.py
